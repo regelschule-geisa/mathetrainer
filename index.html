@@ -118,6 +118,76 @@ h1{
   content:'✓';position:absolute;left:0;
   color:var(--green);font-weight:700;
 }
+/* Anleitung-Button */
+.help-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;margin-top:16px;
+  background:var(--card);
+  border:2px solid var(--green);
+  border-radius:14px;padding:14px 20px;
+  color:var(--green);font-size:.92rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+  -webkit-tap-highlight-color:transparent;
+  text-decoration:none;
+}
+.help-btn:hover{background:var(--green);color:#fff}
+.help-btn .hb-icon{font-size:1.2rem}
+
+/* Anleitung-Modal */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  align-items:flex-start;justify-content:center;
+  padding:24px 16px;overflow-y:auto;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--bg);border-radius:20px;
+  max-width:500px;width:100%;
+  box-shadow:0 12px 48px rgba(0,0,0,.25);
+  overflow:hidden;
+  animation:modalIn .25s ease;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-head{
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:#fff;padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h2{font-size:1.15rem;font-weight:800}
+.modal-close{
+  background:rgba(255,255,255,.2);border:none;color:#fff;
+  width:34px;height:34px;border-radius:50%;
+  font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-body{padding:20px 24px 28px}
+.modal-body section{margin-bottom:20px}
+.modal-body section:last-child{margin-bottom:0}
+.modal-body h3{
+  font-size:.92rem;font-weight:700;
+  color:var(--green);margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.modal-body h3 .ico{font-size:1.05rem}
+.modal-body p{
+  font-size:.83rem;color:var(--sub);
+  line-height:1.55;margin-bottom:4px;
+}
+.modal-body .hint{
+  background:#e8f0e0;border-radius:10px;
+  padding:12px 16px;margin-top:8px;
+  font-size:.8rem;color:var(--green);
+  line-height:1.5;
+}
+.modal-body .hint strong{font-weight:700}
+
 /* Footer */
 .foot{
   margin-top:32px;padding:16px 0 24px;
@@ -202,9 +272,88 @@ h1{
     </ul>
   </div>
 
+  <button class="help-btn" id="helpBtn">
+    <span class="hb-icon">📖</span> Bedienungsanleitung
+  </button>
+
+  <!-- Anleitung-Modal -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📖 Bedienungsanleitung</h2>
+        <button class="modal-close" id="helpClose">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <section>
+          <h3><span class="ico">🎯</span> Klasse wählen und loslegen</h3>
+          <p>Tippe auf der Startseite auf deine Klassenstufe (8, 9 oder 10). Der Trainer startet sofort – du brauchst kein Passwort und keine Anmeldung.</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">📚</span> Kapitel und Themen</h3>
+          <p>Jede Klasse ist in Kapitel unterteilt (z.&nbsp;B. „Lineare Funktionen" oder „Trigonometrie"). Wähle ein Kapitel aus und dann ein Teilthema. Die Aufgaben werden zufällig erzeugt – du bekommst jedes Mal neue Zahlen!</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">✏️</span> Aufgaben lösen</h3>
+          <p>Lies die Aufgabe, rechne im Kopf oder auf Papier, und tippe dein Ergebnis ins Eingabefeld. Drücke dann auf „Prüfen". Bei richtiger Antwort geht's weiter, bei falscher bekommst du Hilfe.</p>
+          <p>Bei manchen Aufgaben musst du aus mehreren Antworten die richtige auswählen (Quiz-Modus).</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">💡</span> Hilfe bei Fehlern</h3>
+          <p>Wenn du eine Aufgabe falsch beantwortest, hast du drei Hilfsmöglichkeiten:</p>
+          <p><strong>Lösungsweg</strong> – Zeigt dir Schritt für Schritt, wie man zur Lösung kommt.</p>
+          <p><strong>Einfach erklärt</strong> – Erklärt das Thema in einfachen Worten mit Beispielen, damit du es besser verstehst.</p>
+          <p><strong>Ähnliches Beispiel</strong> – Zeigt dir eine ähnliche Aufgabe mit Lösung als Vorlage.</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">🦊</span> Dein Fuchs wächst mit</h3>
+          <p>Für richtige Antworten bekommst du Sterne. Je mehr Sterne du sammelst, desto größer wird dein Fuchs! Es gibt 7 Stufen – vom Baby-Fuchs bis zum Meisterfuchs. Dein Fortschritt wird automatisch gespeichert.</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">🔥</span> Streak und Mini-Runden</h3>
+          <p>Löst du mehrere Aufgaben hintereinander richtig, baust du einen Streak auf. Ab 5 richtigen Antworten in Folge startet eine Mini-Runde: Schaffst du 3 weitere, gibt's Bonus-Sterne!</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">🧰</span> Der Werkzeugkasten</h3>
+          <p>Auf der Startseite jeder Klasse findest du unten den <strong>Fuchs-Werkzeugkasten</strong> mit nützlichen Extras:</p>
+          <p><strong>Formelsammlung</strong> – Alle wichtigen Formeln deiner Klassenstufe auf einen Blick.</p>
+          <p><strong>Lieblingsaufgaben</strong> – Speichere dir gute Übungsaufgaben mit dem ☆-Button und rufe sie jederzeit wieder auf.</p>
+          <p><strong>Grundwissen – 5 Minuten</strong> – Eine schnelle Runde mit gemischten Basisaufgaben, perfekt zum Warmwerden.</p>
+          <p><strong>Meine Schwächen / Wiederholen</strong> – Der Trainer merkt sich, wo du Fehler gemacht hast, und bietet dir gezielt Wiederholungsaufgaben an.</p>
+          <p><strong>Übungsblatt erstellen</strong> – Erstelle dir ein Übungsblatt zum Ausdrucken mit selbst gewählten Themen.</p>
+          <p><strong>Schrift +/−</strong> – Passe die Schriftgröße an dein Gerät an.</p>
+          <p>Außerdem siehst du dort deine <strong>Abzeichen</strong> (z.&nbsp;B. 🔥 Lauf gewonnen, 🏅 Schlaufuchs) und deine <strong>Lernentwicklung</strong> der letzten Trainingsrunden.</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">📲</span> Als App installieren</h3>
+          <p><strong>Android:</strong> Öffne die Seite in Chrome. Es erscheint ein Banner „Zum Startbildschirm hinzufügen" – einfach antippen.</p>
+          <p><strong>iPhone / iPad:</strong> Öffne die Seite in Safari. Tippe auf das Teilen-Symbol (□↑) und dann auf „Zum Home-Bildschirm".</p>
+          <p>Danach hast du ein App-Symbol und kannst den Trainer auch ohne Internet nutzen.</p>
+        </section>
+
+        <section>
+          <h3><span class="ico">💾</span> Fortschritt und Daten</h3>
+          <p>Dein Fortschritt (gelöste Aufgaben, Sterne, Fuchs-Stufe) wird lokal auf deinem Gerät gespeichert. Es werden keine Daten ins Internet gesendet. Wenn du den Browser-Speicher löschst, geht der Fortschritt allerdings verloren.</p>
+        </section>
+
+        <div class="hint">
+          <strong>Tipp für Lehrkräfte:</strong> Der Mathetrainer eignet sich als freiwillige Übung zu Hause oder als Zusatzangebot im Unterricht. Die Aufgaben orientieren sich am Lehrplan der Regelschule Thüringen.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <div class="foot">
     Fuchs dich rein – Mathetrainer v1.0<br>
-    J. Jahn · Regelschule Geisa · 2024/25
+    J. Jahn · Regelschule Geisa · 2027
   </div>
 </div>
 
@@ -239,6 +388,24 @@ btn.addEventListener('click',async()=>{
 window.addEventListener('appinstalled',()=>{
   banner.classList.remove('show');
   console.log('App installiert');
+});
+
+// --- Anleitung-Modal ---
+const helpModal=document.getElementById('helpModal');
+document.getElementById('helpBtn').addEventListener('click',()=>{
+  helpModal.classList.add('open');
+  document.body.style.overflow='hidden';
+});
+function closeHelp(){
+  helpModal.classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('helpClose').addEventListener('click',closeHelp);
+helpModal.addEventListener('click',e=>{
+  if(e.target===helpModal) closeHelp();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&helpModal.classList.contains('open')) closeHelp();
 });
 </script>
 </body>
