@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#2d5016">
+<meta name="theme-color" content="#2d5016">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fuchs dich rein – Mathetrainer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#2d5016;--green2:#3a6b1e;--orange:#e67e22;--orange2:#f39c12;
+  --bg:#f4f7f0;--card:#fff;--text:#2c3e1a;--sub:#5a6e4a;
+}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 16px;
+}
+/* Hintergrund-Muster */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 20% 80%,rgba(45,80,22,.06) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(230,126,34,.05) 0%,transparent 50%),
+    radial-gradient(circle at 50% 50%,rgba(45,80,22,.03) 0%,transparent 70%);
+  pointer-events:none;
+}
+.container{
+  position:relative;z-index:1;
+  max-width:460px;width:100%;
+  display:flex;flex-direction:column;align-items:center;
+  padding:40px 0 32px;
+}
+/* Fox Emoji als großes Icon */
+.fox-icon{
+  font-size:72px;line-height:1;
+  margin-bottom:12px;
+  animation:foxBounce 2s ease-in-out infinite;
+  filter:drop-shadow(0 4px 12px rgba(230,126,34,.3));
+}
+@keyframes foxBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+h1{
+  font-size:1.6rem;font-weight:800;
+  color:var(--green);text-align:center;
+  margin-bottom:4px;line-height:1.2;
+}
+.subtitle{
+  font-size:.95rem;color:var(--sub);
+  text-align:center;margin-bottom:36px;
+}
+/* Klassen-Karten */
+.cards{
+  display:flex;flex-direction:column;gap:14px;
+  width:100%;
+}
+.card{
+  display:flex;align-items:center;gap:16px;
+  background:var(--card);
+  border:2px solid transparent;
+  border-radius:16px;
+  padding:20px 22px;
+  text-decoration:none;color:var(--text);
+  box-shadow:0 2px 12px rgba(45,80,22,.08);
+  transition:all .2s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.card:hover,.card:focus{
+  border-color:var(--green);
+  box-shadow:0 4px 20px rgba(45,80,22,.15);
+  transform:translateY(-2px);
+}
+.card:active{
+  transform:translateY(0);
+  box-shadow:0 2px 8px rgba(45,80,22,.1);
+}
+.card-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:800;color:#fff;
+  flex-shrink:0;
+}
+.card:nth-child(1) .card-icon{background:linear-gradient(135deg,#4CAF50,#2d5016)}
+.card:nth-child(2) .card-icon{background:linear-gradient(135deg,#e67e22,#d35400)}
+.card:nth-child(3) .card-icon{background:linear-gradient(135deg,#3498db,#2471a3)}
+.card-text h2{font-size:1.15rem;font-weight:700;margin-bottom:2px}
+.card-text p{font-size:.82rem;color:var(--sub);line-height:1.35}
+
+/* Info-Bereich */
+.info{
+  margin-top:40px;
+  background:var(--card);border-radius:14px;
+  padding:20px 22px;width:100%;
+  box-shadow:0 2px 12px rgba(45,80,22,.06);
+}
+.info h3{
+  font-size:.9rem;font-weight:700;
+  color:var(--green);margin-bottom:8px;
+}
+.info ul{
+  list-style:none;
+  display:flex;flex-direction:column;gap:6px;
+}
+.info li{
+  font-size:.82rem;color:var(--sub);
+  padding-left:20px;position:relative;
+}
+.info li::before{
+  content:'✓';position:absolute;left:0;
+  color:var(--green);font-weight:700;
+}
+/* Footer */
+.foot{
+  margin-top:32px;padding:16px 0 24px;
+  font-size:.72rem;color:var(--sub);
+  text-align:center;line-height:1.5;
+  opacity:.7;
+}
+/* Install-Banner */
+.install-banner{
+  display:none;
+  width:100%;margin-top:16px;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  border-radius:14px;padding:16px 20px;
+  color:#fff;cursor:pointer;
+  align-items:center;gap:12px;
+  box-shadow:0 4px 16px rgba(45,80,22,.25);
+  transition:all .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.install-banner:hover{opacity:.92}
+.install-banner.show{display:flex}
+.install-banner .ib-icon{font-size:28px}
+.install-banner .ib-text{flex:1}
+.install-banner .ib-title{font-weight:700;font-size:.95rem}
+.install-banner .ib-sub{font-size:.78rem;opacity:.85;margin-top:2px}
+.install-banner .ib-btn{
+  background:#fff;color:var(--green);
+  border:none;border-radius:8px;
+  padding:8px 16px;font-weight:700;font-size:.85rem;
+  cursor:pointer;white-space:nowrap;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fox-icon">🦊</div>
+  <h1>Fuchs dich rein</h1>
+  <p class="subtitle">Mathetrainer – Regelschule Geisa</p>
+
+  <div class="cards">
+    <a class="card" href="klasse8.html">
+      <div class="card-icon">8</div>
+      <div class="card-text">
+        <h2>Klasse 8</h2>
+        <p>Terme, lineare Funktionen, Prozente, Prismen &amp; mehr</p>
+      </div>
+    </a>
+    <a class="card" href="klasse9.html">
+      <div class="card-icon">9</div>
+      <div class="card-text">
+        <h2>Klasse 9</h2>
+        <p>Pythagoras, Potenzen, quadratische Gleichungen &amp; mehr</p>
+      </div>
+    </a>
+    <a class="card" href="klasse10.html">
+      <div class="card-icon">10</div>
+      <div class="card-text">
+        <h2>Klasse 10</h2>
+        <p>Trigonometrie, Exponentialrechnung, Funktionen &amp; mehr</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Install-Banner (wird per JS eingeblendet) -->
+  <div class="install-banner" id="installBanner">
+    <div class="ib-icon">📲</div>
+    <div class="ib-text">
+      <div class="ib-title">Als App installieren</div>
+      <div class="ib-sub">Offline nutzen, direkt vom Homescreen</div>
+    </div>
+    <button class="ib-btn" id="installBtn">Installieren</button>
+  </div>
+
+  <div class="info">
+    <h3>So funktioniert's</h3>
+    <ul>
+      <li>Wähle deine Klasse und übe direkt los</li>
+      <li>Zufällige Aufgaben aus allen Themen</li>
+      <li>Lösungswege, Tipps und einfache Erklärungen</li>
+      <li>Dein Fortschritt wird gespeichert</li>
+      <li>Funktioniert auch ohne Internet</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    Fuchs dich rein – Mathetrainer v1.0<br>
+    J. Jahn · Regelschule Geisa · 2024/25
+  </div>
+</div>
+
+<script>
+// --- PWA: Service Worker registrieren ---
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js')
+    .then(r=>console.log('SW registriert',r.scope))
+    .catch(e=>console.log('SW Fehler',e));
+}
+
+// --- PWA: Install-Prompt abfangen ---
+let deferredPrompt;
+const banner=document.getElementById('installBanner');
+const btn=document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  banner.classList.add('show');
+});
+
+btn.addEventListener('click',async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  const{outcome}=await deferredPrompt.userChoice;
+  console.log('Install:',outcome);
+  deferredPrompt=null;
+  banner.classList.remove('show');
+});
+
+window.addEventListener('appinstalled',()=>{
+  banner.classList.remove('show');
+  console.log('App installiert');
+});
+</script>
+</body>
+</html>
