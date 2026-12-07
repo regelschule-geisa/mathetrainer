@@ -1,7 +1,7 @@
 // Service Worker für Fuchs dich rein – Mathetrainer
 // Sorgt dafür, dass die App offline funktioniert
 
-const CACHE_NAME = 'fuchs-mathetrainer-v5';
+const CACHE_NAME = 'fuchs-mathetrainer-v7';
 const ASSETS = [
   './',
   './index.html',
